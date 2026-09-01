@@ -1,5 +1,5 @@
 # React + TypeScript + Vite
-> **🚀 [Live Demo](https://02-dashboard.vercel.app)**
+> **🚀 [Live Demo](https://02-dashboard-nine.vercel.app/)**
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
