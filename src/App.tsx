@@ -1,5 +1,8 @@
+import Button from "./components/Button";
+import Input from "./components/Input";
 import Navbar from "./components/Navbar";
 import StatCard from "./components/StatCard";
+import TeamTable from "./components/TeamTable";
 
 function App() {
   return (
@@ -16,6 +19,29 @@ function App() {
           <StatCard label="Revenue" value="$8,420" trend="+4% this month" />
           <StatCard label="Bounce Rate" value="32%" trend="+3% this month" positive={false} />
         </div>
+
+        <div style={{ marginTop: "var(--space-lg)" }}>
+          <TeamTable />
+        </div>
+
+        <section
+          style={{
+            backgroundColor: "var(--color-surface)",
+            borderRadius: "12px",
+            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.08)",
+            padding: "var(--space-md)",
+            marginTop: "var(--space-lg)",
+            maxWidth: "420px",
+          }}
+        >
+          <h2 style={{ margin: "0 0 16px 0", fontSize: "18px" }}>Invite a teammate</h2>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-md)" }}>
+            <Input label="Email address" placeholder="colleague@company.com" />
+            <div>
+              <Button label="Send Invitation" />
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   );
