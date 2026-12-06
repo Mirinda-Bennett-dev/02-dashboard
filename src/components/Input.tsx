@@ -1,9 +1,10 @@
 type InputProps = {
   label: string;
   placeholder?: string;
+  type?: "text" | "email";
 };
 
-function Input({ label, placeholder }: InputProps) {
+function Input({ label, placeholder, type = "text" }: InputProps) {
   return (
     <label
       style={{
@@ -13,16 +14,20 @@ function Input({ label, placeholder }: InputProps) {
         maxWidth: "320px",
       }}
     >
-      <span style={{ fontSize: "14px", fontWeight: 600 }}>{label}</span>
+      <span style={{ fontSize: "var(--text-small)", fontWeight: "var(--weight-semibold)" }}>{label}</span>
       <input
+        type={type}
         placeholder={placeholder}
         style={{
-          padding: "10px 14px",
-          borderRadius: "8px",
-          border: "1px solid var(--color-text-muted)",
+          minHeight: "var(--target-min)",
+          boxSizing: "border-box",
+          padding: "0 14px",
+          border: "var(--border-width) solid var(--color-border)",
+          borderRadius: "var(--radius-sm)",
           backgroundColor: "var(--color-surface)",
           color: "var(--color-text)",
-          fontSize: "15px",
+          fontFamily: "inherit",
+          fontSize: "var(--text-body)",
         }}
       />
     </label>

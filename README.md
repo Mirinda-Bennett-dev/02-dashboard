@@ -1,76 +1,34 @@
-# React + TypeScript + Vite
+# Bennett Analytics Dashboard
 > **🚀 [Live Demo](https://02-dashboard-nine.vercel.app/)**
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A professional analytics dashboard built with **React**, **TypeScript**, and **Vite**, made by reusing the
+components and design tokens from my [design system](https://github.com/Mirinda-Bennett-dev/01-design-system).
+It shows that the system holds up in a real product, not just a component gallery.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Navbar** with the current page marked for screen readers and a light/dark theme toggle
+- **Stat cards** whose trends use an arrow and a "Good" or "Watch" label, so the meaning never relies on color alone
+- **Team table** with proper row and column headers and labeled status badges
+- **Invite form** with a labeled email field and primary button
+- **Accessible by default**: WCAG AA color contrast in both themes, 44px minimum touch targets, visible keyboard focus, reduced-motion support
+- Deployed on Vercel, redeploying automatically on every push
 
-## React Compiler
+## Built from the design system
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| From the design system | Built for this dashboard |
+| ---------------------- | ------------------------ |
+| Tokens (`src/styles/tokens.css`) | Navbar |
+| Button, Card, Input, Badge, ThemeToggle | StatCard, TeamTable |
 
-## Expanding the ESLint configuration
+Every new piece uses the system's tokens for color, type, borders and shadows, so the dashboard and the
+system always look like one family.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Run Locally
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    npm install
+    npm run dev
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Author
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+**Mirinda Bennett** — UI Engineer & Front-End Developer

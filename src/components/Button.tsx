@@ -1,21 +1,26 @@
 type ButtonProps = {
   label: string;
   variant?: "primary" | "secondary";
+  type?: "button" | "submit";
 };
 
-function Button({ label, variant = "primary" }: ButtonProps) {
+function Button({ label, variant = "primary", type = "button" }: ButtonProps) {
   const isPrimary = variant === "primary";
 
   return (
     <button
+      type={type}
       style={{
-        padding: "12px 24px",
-        borderRadius: "8px",
-        border: isPrimary ? "none" : "2px solid var(--color-primary)",
-        backgroundColor: isPrimary ? "var(--color-primary)" : "transparent",
-        color: isPrimary ? "#ffffff" : "var(--color-primary)",
-        fontSize: "16px",
-        fontWeight: 600,
+        minHeight: "var(--target-min)",
+        padding: "0 22px",
+        border: "var(--border-width) solid var(--color-border)",
+        borderRadius: "var(--radius-sm)",
+        boxShadow: "var(--shadow-pop)",
+        backgroundColor: isPrimary ? "var(--color-primary)" : "var(--color-surface)",
+        color: isPrimary ? "var(--color-on-primary)" : "var(--color-text)",
+        fontFamily: "inherit",
+        fontSize: "var(--text-body)",
+        fontWeight: "var(--weight-semibold)",
         cursor: "pointer",
       }}
     >
