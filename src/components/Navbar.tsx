@@ -1,38 +1,65 @@
 import ThemeToggle from "./ThemeToggle";
 
+const links = [
+  { label: "Overview", current: true },
+  { label: "Reports", current: false },
+  { label: "Settings", current: false },
+];
+
 function Navbar() {
   return (
     <header
       style={{
-        backgroundColor: "var(--color-surface)",
-        boxShadow: "0 1px 3px rgba(0, 0, 0, 0.08)",
         position: "sticky",
         top: 0,
         zIndex: 10,
+        padding: "12px var(--space-lg)",
+        backgroundColor: "var(--color-bg)",
       }}
     >
       <div
         style={{
           maxWidth: "1080px",
           margin: "0 auto",
-          padding: "12px var(--space-lg)",
+          minHeight: "60px",
+          boxSizing: "border-box",
+          padding: "8px 8px 8px var(--space-md)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: "var(--space-md)",
+          flexWrap: "wrap",
+          gap: "var(--space-sm)",
+          backgroundColor: "var(--color-surface)",
+          border: "var(--border-width) solid var(--color-border)",
+          borderRadius: "var(--radius-md)",
+          boxShadow: "var(--shadow-pop)",
         }}
       >
-        <span style={{ fontWeight: 700, fontSize: "18px" }}>Bennett Analytics</span>
-        <nav style={{ display: "flex", gap: "var(--space-md)", alignItems: "center" }}>
-          <a href="#" style={{ color: "var(--color-text)", textDecoration: "none", fontSize: "14px", fontWeight: 600 }}>
-            Overview
-          </a>
-          <a href="#" style={{ color: "var(--color-text-muted)", textDecoration: "none", fontSize: "14px" }}>
-            Reports
-          </a>
-          <a href="#" style={{ color: "var(--color-text-muted)", textDecoration: "none", fontSize: "14px" }}>
-            Settings
-          </a>
+        <span style={{ fontWeight: "var(--weight-heavy)", fontSize: "18px" }}>
+          Bennett Analytics<span style={{ color: "var(--color-primary)" }} aria-hidden="true">.</span>
+        </span>
+        <nav aria-label="Main" style={{ display: "flex", gap: "2px", alignItems: "center" }}>
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href="#"
+              aria-current={link.current ? "page" : undefined}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: "var(--target-min)",
+                padding: "0 12px",
+                borderRadius: "var(--radius-pill)",
+                backgroundColor: link.current ? "var(--color-text)" : "transparent",
+                color: link.current ? "var(--color-bg)" : "var(--color-text)",
+                textDecoration: "none",
+                fontSize: "15px",
+                fontWeight: "var(--weight-semibold)",
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
           <ThemeToggle />
         </nav>
       </div>
